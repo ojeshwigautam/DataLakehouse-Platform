@@ -1,15 +1,10 @@
-# ETL Pipeline Flow
+  # ETL Pipeline Flow
 
 This document describes the complete ETL workflow of the Unified Commerce Lakehouse, explaining each stage, the modules involved, and how data progresses through the system.
 
 ---
 
-## Pipeline Overview
 
-```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}} }%%
-flowchart TB
-    subgraph Raw["RAW FILES"]
         HIST[Historical Dataset]
         INCR[Incremental Batches]
     end

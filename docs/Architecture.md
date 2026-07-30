@@ -1,4 +1,4 @@
-# System Architecture
+ # System Architecture
 
 ## Overview
 
@@ -11,8 +11,7 @@ The platform processes the Brazilian Olist E-Commerce dataset (113,390+ records)
 ## Architecture Diagram
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}} }%%
-flowchart TB
+graph TB
     subgraph Sources["DATA SOURCES"]
         CSV[("Brazilian Olist - E-Commerce CSV - 113,390 rows - 38 columns")]
     end
@@ -221,8 +220,7 @@ Validates that all 7 expected tables exist in PostgreSQL and have non-zero row c
 The Airflow DAG (`airflow/dags/commerce_lakehouse_dag.py`) orchestrates the full pipeline:
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}} }%%
-flowchart LR
+graph LR
     DISCOVER[Discover New Files] --> CHOICE{New Files?}
     CHOICE -->|Yes| INCREMENTAL[Incremental Loader]
     CHOICE -->|No| SKIP[Skip]
@@ -296,8 +294,7 @@ Validation reports are saved as JSON to `reports/data_quality/`.
 The incremental processing architecture ensures idempotent and efficient data ingestion:
 
 ```mermaid
-%%{init: {"flowchart": {"htmlLabels": false}} }%%
-flowchart LR
+graph LR
     NEW[New File Arrives] --> CHK[Compute SHA-256 Checksum]
     CHK --> DB{In Database?}
     DB -->|Yes| SKIP[Skip - Already Processed]
